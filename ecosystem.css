@@ -1,0 +1,30 @@
+
+/* Roastify ecosystem additions — isolated from the original site styles */
+.eco-intro{margin:18px 0 30px;color:#dcd7c8}
+.eco-kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.76rem}
+.eco-card{background:linear-gradient(145deg,#17150fdd,#0d0d0dee);border:1px solid #d4af3744;padding:22px;border-radius:5px}
+.eco-card h3{margin-bottom:8px}
+.eco-pill{display:inline-block;border:1px solid #d4af3766;border-radius:30px;padding:4px 10px;color:var(--champ);font-size:.76rem;margin:3px}
+.eco-muted{color:var(--mut);font-size:.9rem}
+.eco-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.eco-actions .btn{margin:3px 4px 3px 0}
+.eco-field{display:grid;gap:6px;margin:12px 0}
+.eco-field label{color:var(--mut)}
+.eco-field input,.eco-field select,.eco-field textarea{margin:0}
+.eco-search{max-width:520px;margin:20px 0}
+.eco-product-price{font:700 1.8rem 'Cormorant Garamond',serif;color:var(--gold)}
+.eco-cart{border:1px solid #d4af3766;padding:16px;margin:20px 0;background:#111a}
+.eco-chapter{margin:12px 0;padding:16px 18px;border:1px solid #d4af3744;background:#101010;border-radius:4px}
+.eco-chapter summary{font-size:1.04rem}
+.eco-chapter p{max-width:78ch}
+.eco-chapter .eco-task{border-left:2px solid var(--gold);padding:8px 14px;background:#17140b;margin:12px 0}
+.eco-progress{height:8px;background:#29251b;border-radius:10px;overflow:hidden;margin:10px 0 18px}
+.eco-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--champ));width:0}
+.eco-founder-role{color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font-size:.8rem}
+.eco-qr-output{display:grid;place-items:center;min-height:260px;background:#fff;padding:16px;margin-top:18px;border-radius:4px}
+.eco-qr-output img,.eco-qr-output canvas{max-width:100%;height:auto}
+.eco-notice{border:1px solid #d4af3766;padding:14px 16px;background:#151208;color:#e8dfc7;border-radius:4px;margin:18px 0}
+.eco-video-script{background:#151515;border:1px dashed #d4af3766;padding:14px;margin-top:12px}
+.eco-two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.eco-stat{font:700 2.2rem 'Cormorant Garamond',serif;color:var(--gold)}
+@media(max-width:600px){.eco-card{padding:17px}.eco-chapter{padding:13px}.eco-qr-output{min-height:220px}}
