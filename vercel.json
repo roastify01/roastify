@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/owner",
+      "destination": "/api/owner.js"
+    },
+    {
       "source": "/owner",
       "destination": "/owner.html"
     },
