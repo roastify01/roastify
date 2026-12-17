@@ -68,7 +68,8 @@ module.exports=async function(req,res){
       const t=String(req.body.table||''),id=String(req.body.id||'');
       if(!editable[t]||!id)return reply(res,400,{error:'Invalid table or record ID.'});
       const v=allowed(req.body.values,editable[t]);
-      return reply(res,200,{ok:true,rows:await db(t+'?id=eq.'+encodeURIComponent(id),'PATCH',v)});
+      const keyColumn=['roastify_affiliates','affiliate_profiles'].includes(t)?'user_id':'id';
+      return reply(res,200,{ok:true,rows:await db(t+'?'+keyColumn+'=eq.'+encodeURIComponent(id),'PATCH',v)});
     }
     if(action==='create'){
       const t=String(req.body.table||'');
