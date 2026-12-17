@@ -149,7 +149,7 @@ terms:()=>`<div class="wrap"><h1>Terms and conditions</h1><p>Prices shown are st
 404:()=>`<div class="wrap hero"><h1>404</h1><p>This page doesn’t exist.</p><div><a class="btn f" href="#home">Back to home</a></div></div>`};
 /* ===== router ===== */
 let first=true;
-function route(){const h=location.hash.slice(1)||'home',k=V[h]?h:'404';
+function route(){const h=location.hash.slice(1)||'home';if(['account','admin','course','market','qr-studio','academy'].includes(h))return;const k=V[h]?h:'404';
  const draw=()=>{app.innerHTML=V[k]();document.title=(k=='home'?'':k[0].toUpperCase()+k.slice(1)+' — ')+'ROASTIFY';
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.p==k));$('#links').classList.remove('open');window.scrollTo(0,0);bind();camTarget=CAM[k]||CAM.home};
  if(first||matchMedia('(prefers-reduced-motion:reduce)').matches){first=false;draw();return}
