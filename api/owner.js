@@ -38,8 +38,8 @@ async function db(path, method, body) {
   return j;
 }
 const tables=['profiles','payment_requests','courses','lessons','products','enrollments','orders','activity_logs','affiliate_profiles','affiliate_attributions','affiliate_clicks','affiliate_commissions','affiliate_payout_requests','roastify_affiliates','roastify_referrals','roastify_affiliate_commissions','roastify_affiliate_payouts'];
-const editable={profiles:['status'],payment_requests:['status','reviewed_at'],courses:['title','slug','description','price_inr','is_published','sort_order'],products:['title','slug','category','description','price_inr','is_published','asset_path']};
-const creatable={courses:['title','slug','description','price_inr','is_free','is_published','sort_order'],products:['title','slug','category','description','price_inr','asset_path','is_published']};
+const editable={profiles:['status'],payment_requests:['status','reviewed_at','admin_note'],courses:['title','slug','description','price_inr','is_free','is_published','sort_order'],products:['title','slug','category','description','price_inr','is_published','asset_path'],orders:['status'],enrollments:['status'],lessons:['title','content','video_url','sort_order','is_preview'],roastify_affiliates:['status','reviewed_at'],roastify_affiliate_commissions:['status'],roastify_affiliate_payouts:['status','admin_note','reviewed_at'],affiliate_profiles:['status','academy_rate','market_rate'],affiliate_payout_requests:['status','reviewed_at']};
+const creatable={courses:['title','slug','description','price_inr','is_free','is_published','sort_order'],products:['title','slug','category','description','price_inr','asset_path','is_published'],lessons:['course_id','title','content','video_url','sort_order','is_preview']};
 function allowed(v, fields){const o={};fields.forEach(k=>{if(v&&Object.prototype.hasOwnProperty.call(v,k))o[k]=v[k];});if(!Object.keys(o).length)throw new Error('No allowed fields supplied.');return o;}
 module.exports=async function(req,res){
   try{
