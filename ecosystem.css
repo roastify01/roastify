@@ -28,3 +28,64 @@
 .eco-two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .eco-stat{font:700 2.2rem 'Cormorant Garamond',serif;color:var(--gold)}
 @media(max-width:600px){.eco-card{padding:17px}.eco-chapter{padding:13px}.eco-qr-output{min-height:220px}}
+
+
+/* Roastify professional interface refresh */
+:root{--gold:#c9a44b;--champ:#f0d58a;--mut:#a9a394;--panel:#11110f;--line:rgba(201,164,75,.22)}
+html{scroll-padding-top:92px}
+body{background:#080909;color:#f7f5ef;letter-spacing:.005em}
+#bg{background:radial-gradient(ellipse at 72% 18%,rgba(105,78,26,.18),transparent 42%),radial-gradient(ellipse at 18% 78%,rgba(47,53,45,.18),transparent 45%),#080909}
+header{background:rgba(8,9,9,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(201,164,75,.12)}
+header nav{max-width:1500px;margin:auto;padding:15px 5vw;gap:24px}
+.logo{font-size:1.9rem;letter-spacing:.22em}
+.links{align-items:center;gap:clamp(10px,1.5vw,24px)}
+.links a{font-size:.82rem;letter-spacing:.035em;color:#e8e4d9;white-space:nowrap}
+.links a:hover,.links a.on{color:var(--champ)}
+.links a[href="#account"],.links a.rf-nav-login{border:1px solid var(--gold);border-radius:999px;padding:9px 18px;color:#17130a;background:linear-gradient(120deg,var(--gold),var(--champ));font-weight:800}
+main{padding-top:120px}
+.wrap{max-width:1220px}
+.hero{min-height:76vh;max-width:950px}
+.hero h1{max-width:900px;line-height:.98;letter-spacing:-.035em}
+.hero>p{max-width:620px;font-size:clamp(1rem,1.5vw,1.18rem);color:#c9c5b9}
+.tag,.eco-kicker{font-size:.72rem;letter-spacing:.24em;font-weight:800}
+.card,.eco-card,.rf-card{background:linear-gradient(145deg,rgba(24,24,21,.96),rgba(13,14,13,.96));border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 55px rgba(0,0,0,.18);backdrop-filter:blur(12px)}
+.card{padding:28px}
+.card:hover,.eco-card:hover,.rf-card:hover{border-color:rgba(240,213,138,.48)}
+section{margin:76px 0}
+.grid,.rf-grid{gap:18px}
+h1,h2,h3{letter-spacing:-.015em}
+h2{margin-bottom:18px}
+h3{color:var(--champ)}
+p{color:#d0cdc3}
+.btn{border-radius:999px;padding:12px 22px;font-weight:700;letter-spacing:.01em}
+.btn.f{box-shadow:0 8px 26px rgba(201,164,75,.14)}
+.btn:focus-visible,.chip:focus-visible,.links a:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+.chip{border-radius:999px;border-color:var(--line);padding:8px 17px}
+.chip.on{background:var(--gold);border-color:var(--gold);font-weight:800}
+input,select,textarea{border-radius:9px;border-color:rgba(201,164,75,.28);background:#0b0c0b;padding:13px 14px}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(240,213,138,.55);border-color:var(--champ)}
+footer{background:#060707;border-top:1px solid var(--line);padding:48px 5vw}
+footer>div{min-width:170px}
+.eco-intro{max-width:760px;font-size:1.05rem;line-height:1.8}
+.eco-card{padding:26px}
+.eco-notice{border-radius:10px;background:rgba(201,164,75,.07);border-color:var(--line);line-height:1.7}
+.eco-chapter{border:1px solid var(--line);border-radius:10px;padding:18px;background:#10110f}
+.eco-cart{border-radius:12px;border-color:var(--line);background:#11120f}
+.rf-shell{max-width:1180px;padding:10px 0 48px}
+.rf-shell>h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.03;margin:14px 0}
+.rf-card{padding:clamp(20px,3vw,30px)}
+.rf-auth-grid{max-width:980px;margin:28px auto}
+#rf-otp-send,#rf-otp-verify,#rf-recovery{max-width:100%;gap:16px}
+#app:has(#rf-otp-send),#app:has(#rf-otp-verify),#app:has(#rf-recovery){min-height:65vh}
+#app:has(#rf-otp-send) .rf-shell,#app:has(#rf-otp-verify) .rf-shell,#app:has(#rf-recovery) .rf-shell{max-width:660px;margin:28px auto}
+.rf-form label{font-size:.9rem;font-weight:700}
+.rf-form input{margin-top:4px}
+.rf-status{border-radius:9px;background:rgba(201,164,75,.07);border-color:var(--line);line-height:1.6}
+.rf-table th{color:var(--champ);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.rf-table td{color:#e8e4d9}
+.rf-progress{border-radius:999px}
+.rf-progress span{background:linear-gradient(90deg,var(--gold),var(--champ))}
+#burger{border-radius:999px;padding:9px 16px}
+@media(max-width:1000px){.links{gap:12px}.links a{font-size:.76rem}}
+@media(max-width:820px){header nav{padding:12px 5vw}.links{top:100%;padding:18px 5vw 24px;gap:8px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #0008}.links a{padding:10px 0;font-size:.92rem}.links a[href="#account"],.links a.rf-nav-login{display:inline-flex;align-self:flex-start;padding:10px 20px;margin-top:8px}.hero{min-height:68vh}}
+@media(max-width:600px){main{padding:100px 5vw 44px}.card,.eco-card,.rf-card{padding:19px}.hero h1{font-size:clamp(2.7rem,14vw,4.2rem)}section{margin:54px 0}.stats{gap:22px}.rf-table{font-size:.84rem}}
