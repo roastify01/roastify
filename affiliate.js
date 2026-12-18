@@ -76,9 +76,7 @@ function bind(){
  var f=document.getElementById('ra-application');
  if(f){
   var submit=f.querySelector('#ra-submit');
-  var run=function(e){if(e)e.preventDefault();submitApplication(f,submit);};
-  f.addEventListener('submit',run);
-  submit.addEventListener('click',run);
+  f.addEventListener('submit',function(e){e.preventDefault();submitApplication(f,submit);});
  }
  var edit=document.getElementById('ra-edit');if(edit)edit.onclick=async()=>{var u=await session();var a=await client.from('roastify_affiliates').select('*').eq('user_id',u.id).maybeSingle();var q=await client.from('roastify_affiliate_applications').select('*').eq('user_id',u.id).maybeSingle();document.getElementById('app').innerHTML=applicationForm(u,q.data);bind();};
  var b=document.getElementById('ra-copy');if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('ra-link').value);message('Referral link copied.');}catch(e){message('Copy failed. Select and copy the link manually.',true);}};
@@ -87,6 +85,15 @@ function bind(){
  document.querySelectorAll('[data-ra-status]').forEach(x=>x.onclick=async()=>{var r=await client.from('roastify_affiliates').update({status:x.dataset.raStatus,reviewed_at:new Date().toISOString(),reviewed_by:(await session()).id}).eq('user_id',x.dataset.raUser);if(r.error)message(r.error.message,true);else await render();});
  document.querySelectorAll('[data-ra-payout]').forEach(x=>x.onclick=async()=>{var r=await client.from('roastify_affiliate_payouts').update({status:x.dataset.raPayout,reviewed_at:new Date().toISOString(),reviewed_by:(await session()).id}).eq('id',x.dataset.raId);if(r.error)message(r.error.message,true);else await render();});
 }
+// Delegate the application click at document level so it survives any panel re-render.
+document.addEventListener('click',function(e){
+ var button=e.target&&e.target.closest?e.target.closest('#ra-submit'):null;
+ if(!button)return;
+ var form=button.closest('#ra-application');
+ if(!form)return;
+ e.preventDefault();
+ submitApplication(form,button);
+},true);
 function addNav(){var n=document.getElementById('links');if(n&&!n.querySelector('a[data-ra-nav]')){var a=document.createElement('a');a.href='#affiliate';a.textContent='Affiliate';a.dataset.raNav='1';n.appendChild(a);}}
 async function boot(){await capture();try{await init();await attribute();client.auth.onAuthStateChange(function(event){if(event==='SIGNED_IN')setTimeout(attribute,0);});}catch(e){}addNav();render();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
