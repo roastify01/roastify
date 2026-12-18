@@ -111,3 +111,12 @@ footer>div{min-width:170px}
 .rf-scroll{max-width:100%;overflow-x:auto}
 @media(max-width:760px){.rf-form-grid{grid-template-columns:1fr}.rf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-form .rf-check{display:flex}.rf-shell{overflow:hidden}}
 @media(max-width:420px){.rf-grid{grid-template-columns:1fr}}
+
+/* Affiliate partner workspace refinements */
+.rf-table td textarea[data-ra-note]{display:block;min-width:220px;max-width:360px;width:100%;box-sizing:border-box;background:#0b0c0b;color:#f7f2e7;border:1px solid rgba(218,185,105,.28);border-radius:9px;padding:10px;font:inherit}
+.rf-table td label{display:grid;gap:5px;margin:8px 0;color:#d9cfb6;font-size:.82rem}
+.rf-table td input[type=number]{max-width:120px;padding:9px 10px}
+.rf-table td .btn{margin:4px 3px 4px 0;white-space:nowrap}
+.rf-card summary{cursor:pointer;color:var(--champ);font-weight:800}
+.rf-card details[open] summary{margin-bottom:14px}
+@media(max-width:600px){.rf-table td textarea[data-ra-note]{min-width:190px}.rf-table td input[type=number]{max-width:100px}}
