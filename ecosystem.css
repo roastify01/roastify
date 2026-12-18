@@ -89,3 +89,25 @@ footer>div{min-width:170px}
 @media(max-width:1000px){.links{gap:12px}.links a{font-size:.76rem}}
 @media(max-width:820px){header nav{padding:12px 5vw}.links{top:100%;padding:18px 5vw 24px;gap:8px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #0008}.links a{padding:10px 0;font-size:.92rem}.links a[href="#account"],.links a.rf-nav-login{display:inline-flex;align-self:flex-start;padding:10px 20px;margin-top:8px}.hero{min-height:68vh}}
 @media(max-width:600px){main{padding:100px 5vw 44px}.card,.eco-card,.rf-card{padding:19px}.hero h1{font-size:clamp(2.7rem,14vw,4.2rem)}section{margin:54px 0}.stats{gap:22px}.rf-table{font-size:.84rem}}
+
+/* Professional affiliate application and partner workspace */
+.rf-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.rf-form label{display:flex;flex-direction:column;gap:8px;margin:12px 0;color:#f1ead8}
+.rf-form input:not([type=checkbox]),.rf-form select,.rf-form textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(218,185,105,.28);border-radius:10px;background:#0c0d0c;color:#f7f2e7;font:inherit;outline:none}
+.rf-form input:focus,.rf-form select:focus,.rf-form textarea:focus{border-color:#d8b75e;box-shadow:0 0 0 3px rgba(216,183,94,.12)}
+.rf-form fieldset{border:1px solid rgba(218,185,105,.24);border-radius:12px;padding:18px;margin:22px 0}
+.rf-form legend{padding:0 8px;color:#e5c979;font-weight:800}
+.rf-form .rf-check{display:inline-flex;flex-direction:row;align-items:center;gap:9px;margin:8px 16px 8px 0;font-weight:500}
+.rf-form .rf-check input{accent-color:#d6b65c;width:17px;height:17px}
+.rf-form button[type=submit]{margin-top:18px;min-height:48px}
+.rf-tag{display:inline-block;color:#e7c875;font-size:.75rem;letter-spacing:.16em;font-weight:800}
+.rf-muted{color:#aaa596;line-height:1.65}
+.rf-danger{color:#ffaaa4}
+.rf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0}
+.rf-grid .rf-card h2{font-size:clamp(1.6rem,3vw,2.5rem);margin:10px 0 0;color:#f2d88e}
+.rf-shell .rf-card{margin:18px 0}
+.rf-table{width:100%;border-collapse:collapse;min-width:680px}
+.rf-table th,.rf-table td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(218,185,105,.13);line-height:1.55}
+.rf-scroll{max-width:100%;overflow-x:auto}
+@media(max-width:760px){.rf-form-grid{grid-template-columns:1fr}.rf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-form .rf-check{display:flex}.rf-shell{overflow:hidden}}
+@media(max-width:420px){.rf-grid{grid-template-columns:1fr}}
