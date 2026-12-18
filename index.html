@@ -87,7 +87,7 @@ footer a{display:block;color:#ccc;text-decoration:none;margin:4px 0}
 <button id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
 <div class="links" id="links"></div></nav></header>
 <main id="app" tabindex="-1"></main>
-<footer><div><a class="logo" href="#home">ROASTIFY</a><p>Ideas into digital reality.</p><a href="mailto:roastify01@gmail.com">roastify01@gmail.com</a></div>
+<footer><div><a class="logo" href="#home">ROASTIFY</a><p>Ideas into digital reality.</p><a href="mailto:support@theroastify.site">support@theroastify.site</a></div>
 <div><a href="#services">Services</a><a href="#work">Our work</a><a href="#pricing">Pricing</a></div>
 <div><a href="#faq">FAQ</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms and conditions</a></div></footer>
 <button id="top" aria-label="Back to top">↑</button>
@@ -95,7 +95,7 @@ footer a{display:block;color:#ccc;text-decoration:none;margin:4px 0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ===== EDIT HERE: all prices (₹, starting prices) and content ===== */
-const EMAIL='roastify01@gmail.com';
+const EMAIL='support@theroastify.site';
 const PRICES={
  'Website packages':[['Standard','₹200','Entry-level website package'],['Ultra','₹350','Enhanced website package']],
  'Website development':[['Starter','₹1,999'],['Professional','₹5,499'],['Premium 3D','₹13,999']],
@@ -172,7 +172,7 @@ function bind(){
   const body=`Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone||'-'}\nService: ${d.service}\nBudget: ${d.budget}\n\n${d.desc}`;
   const sub='Project enquiry: '+d.service,btn=f.querySelector('button[type=submit]');btn.disabled=true;m.textContent='Sending…';
   let sent=false;
-  try{const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,phone:d.phone||'-',service:d.service,budget:d.budget,description:d.desc,_subject:sub,_template:'table',_captcha:'false'})});const j=await r.json();sent=r.ok&&(j.success===true||j.success==='true')}catch(x){}
+  try{const r=await fetch('/api/send-email',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,phone:d.phone||'',service:d.service,budget:d.budget,description:d.desc,website:d.website||''})});const j=await r.json();sent=r.ok&&j.ok===true}catch(x){}
   btn.disabled=false;
   if(sent){m.textContent='Thank you, '+d.name+'. Your enquiry was sent to ROASTIFY. We will reply to '+d.email+'.';f.reset();return}
   m.innerHTML='Automatic sending is not available right now, so nothing has been sent yet. Send it with one of these:<br><a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&to='+EMAIL+'&su='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)+'">Open Gmail</a><a class="btn" href="mailto:'+EMAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)+'">Open email app</a><button type="button" class="btn" id="cp">Copy details</button>';
