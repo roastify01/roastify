@@ -1,26 +1,35 @@
-# ROASTIFY App — Flutter foundation
+# ROASTIFY App
 
-Dedicated cross-platform application project in `app/`, separate from the existing static website at the repository root.
+Dedicated Flutter application in `app/`, separate from the existing static website.
 
-## Targets
-Flutter supports Android, iOS, Windows, macOS, Linux and web. Each target needs platform-specific builds, signing, quality assurance and release work. iOS builds require macOS/Xcode.
+## Connected features
+- Supabase email/password sign-in and registration
+- Email verification code flow where email confirmation is enabled
+- Password reset request
+- Responsive mobile navigation and desktop sidebar
+- QR Studio: live QR preview, URL/plain-text modes and cloud save to `public.qr_projects`
+- My Workspace: load, preview and delete the signed-in user's saved QR projects
+- Course Library: list published courses from `public.courses`
+- Account panel and sign out
+- Activity event logging for QR project creation
+
+## Backend
+Existing ROASTIFY Supabase project, Mumbai region. Only the publishable key is embedded in the client; never put service-role keys or AI provider secrets in Flutter. Existing row-level security policies protect per-user data. Website at the repository root remains independent.
 
 ## Run locally
-Install the Flutter stable SDK, then run:
+Install Flutter stable and Dart 3.9+, then:
 ```bash
 cd app
+flutter create --platforms=android,ios,web,windows,macos,linux --org com.roastify.app .
 flutter pub get
 flutter run
 ```
 
-## Included
-- Adaptive desktop sidebar and mobile bottom navigation
-- Dedicated Home, AI Assistant, Discover Tools, My Workspace and Account panels
-- Searchable and filterable tool directory
-- Individual tool workspace with input state and validation feedback
-- Responsive dark interface with ROASTIFY gold styling
+## CI
+GitHub Actions generates platform scaffolding, runs analysis and tests, then builds Android APK and web artifacts.
 
-## Production integration still required
-This is the UI foundation, not a released or fully connected production app. AI provider calls, Supabase Auth, database persistence, saved history, payments, push notifications, analytics, secure server endpoints, platform icons/splash screens, automated tests and store packaging still need implementation and verification.
-
-Never put Supabase service-role keys or AI provider secrets in the Flutter client. Use secured server endpoints for privileged operations and Supabase Row Level Security for client data.
+## Remaining external setup
+- Google OAuth is disabled in the existing Supabase project; it is not presented as a working sign-in method until provider credentials and native callbacks are configured.
+- Previous setup notes record a Brevo SMTP unauthorized-IP issue. Email verification and password-reset delivery depend on fixing SMTP.
+- AI generation is not yet connected; no Edge Functions currently exist in this project. AI calls must go through a secure server-side function after choosing a provider and configuring its secret.
+- iOS App Store publishing requires macOS/Xcode and Apple signing. Desktop releases need platform-specific QA and packaging.
