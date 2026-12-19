@@ -11,7 +11,12 @@
 <meta property="og:title" content="ROASTIFY — Ideas into Digital Reality">
 <meta property="og:description" content="Websites, apps, AI and design from ROASTIFY.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#080808">
+<meta property="og:url" content="https://theroastify.site/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ROASTIFY — Ideas into Digital Reality">
+<meta name="twitter:description" content="Digital solutions, creative technology and AI tools from ROASTIFY.">
+<link rel="canonical" href="https://theroastify.site/">
+<meta name="theme-color" content="#f6f5f1">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Manrope:wght@400;600&display=swap">
 <style>
@@ -77,6 +82,7 @@ footer a{display:block;color:#ccc;text-decoration:none;margin:4px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
   <link rel="stylesheet" href="ecosystem.css">
+  <link rel="stylesheet" href="brand-refresh.css">
 </head>
 
 <body>
@@ -118,12 +124,12 @@ const SERVICES=[
 ['Website Redesign','A fresh, faster version of your existing site.',['Content review','New design','Performance pass'],'Modernise without starting over.','From ₹1,749'],
 ['AI Automation','Automate repetitive tasks across your tools.',['Workflow mapping','Automation setup','Testing'],'Fewer manual hours.','From ₹2,099']];
 const PROJECTS=[
-['Luxe Store (demo)','web','E-commerce storefront concept','Three.js, Vite, JavaScript'],
-['Pulse Fitness App (demo)','app','Android app interface concept','Kotlin, Figma'],
-['Aria Support Bot (demo)','ai','FAQ chatbot concept','Node.js, LLM API'],
-['Orbit Brand Kit (demo)','design','Logo and identity concept','Figma, Illustrator'],
-['Folio 3D (demo)','web','Immersive portfolio concept','Three.js, GSAP'],
-['Flow Automator (demo)','ai','Workflow automation concept','Node.js, Webhooks']];
+['Luxe Store (demo)','web','E-commerce storefront concept','Three.js, Vite, JavaScript','https://commons.wikimedia.org/wiki/Special:FilePath/Responsive-web-design-devices.jpg','https://commons.wikimedia.org/wiki/File:Responsive-web-design-devices.jpg','Muhammad Rafizeldi','CC BY-SA 3.0'],
+['Pulse Fitness App (demo)','app','Android app interface concept','Kotlin, Figma','https://commons.wikimedia.org/wiki/Special:FilePath/Fitness%20exercise.jpg','https://commons.wikimedia.org/wiki/File:Fitness_exercise.jpg','Robertgombos','CC BY-SA 4.0'],
+['Aria Support Bot (demo)','ai','FAQ chatbot concept','Node.js, LLM API','https://commons.wikimedia.org/wiki/Special:FilePath/Artificial%20Intelligence.jpg','https://commons.wikimedia.org/wiki/File:Artificial_Intelligence.jpg','Raavimohantydelhi','CC BY-SA 4.0'],
+['Orbit Brand Kit (demo)','design','Logo and identity concept','Figma, Illustrator','https://commons.wikimedia.org/wiki/Special:FilePath/Colour%20palette%20selection%20for%20logo%20design.jpg','https://commons.wikimedia.org/wiki/File:Colour_palette_selection_for_logo_design.jpg','Claireneon / customneon.co.uk','CC BY-SA 4.0'],
+['Folio 3D (demo)','web','Immersive portfolio concept','Three.js, GSAP','https://commons.wikimedia.org/wiki/Special:FilePath/Abstract%20building.jpg','https://commons.wikimedia.org/wiki/File:Abstract_building.jpg','Inertiakinematic','CC BY 4.0'],
+['Flow Automator (demo)','ai','Workflow automation concept','Node.js, Webhooks','https://commons.wikimedia.org/wiki/Special:FilePath/Automation%20of%20foundry%20with%20robot.jpg','https://commons.wikimedia.org/wiki/File:Automation_of_foundry_with_robot.jpg','KUKA Roboter GmbH','Public domain']];
 const FAQ=[['How do I start a project?','Use the Contact page or email '+EMAIL+' with a short description and budget.'],['Are the prices final?','No. All prices are starting prices. The final quote depends on scope and is agreed before work begins.'],['Do you charge hidden fees?','No. Anything extra is discussed and agreed in the quote first.'],['Can I get a custom quote?','Yes. Choose “Custom quote” in the contact form.'],['How do I pay?','Email us first. After we confirm your quote, we email you a payment QR code. Scan it and send the agreed price. Only pay using a QR code emailed from '+EMAIL+'.'],['Which Standard and Ultra deliverables are included?','The exact deliverables are confirmed in writing in your quote before you pay.']];
 const PAGES=['home','about','services','work','pricing','contact','faq'];
 let preset='';
@@ -143,7 +149,7 @@ home:()=>`<div class="wrap"><div class="hero"><div class="tag">IDEAS INTO DIGITA
 <section><h2>Pricing preview</h2><div class="grid">${priceCards('Website packages')}</div><p><a href="#pricing">Compare all pricing</a></p></section>${cta}</div>`,
 about:()=>`<div class="wrap"><h1>About ROASTIFY</h1><p>ROASTIFY is a digital solutions and technology company building websites, Android apps, AI products and design work.</p><div class="grid"><div class="card"><h3>Mission</h3><p>Turn ideas into working digital products that people enjoy using.</p></div><div class="card"><h3>Vision</h3><p>Be a trusted technology partner for businesses taking their first step online and beyond.</p></div><div class="card"><h3>Values</h3><ul><li>Honest pricing</li><li>Clear communication</li><li>Quality and performance</li></ul></div><div class="card"><h3>Approach</h3><p>Plan, design, build, test, launch, with agreed scope at each stage.</p></div><div class="card"><h3>Future goals</h3><p>Grow our portfolio with real client projects and expand our AI offerings.</p></div></div>${cta}</div>`,
 services:()=>`<div class="wrap"><h1>Services</h1>${SERVICES.map((s,i)=>`<section id="s${i}" class="card"><h2>${s[0]}</h2><p>${s[1]}</p><div class="grid"><div><h3>Features</h3><ul>${s[2].map(f=>`<li>${f}</li>`).join('')}</ul></div><div><h3>Benefit</h3><p>${s[3]}</p></div><div><h3>Pricing</h3><div class="price">${s[4].replace('From ','')} <small>starting</small></div><a class="btn f" href="#contact" data-q="${s[0]}">Enquire</a></div></div></section>`).join('')}</div>`,
-work:()=>`<div class="wrap"><h1>Our work</h1><p>These are clearly labelled demonstration concepts. Real client projects will be added when available.</p><div class="chips">${['all','web','app','ai','design'].map(c=>`<button class="chip ${c=='all'?'on':''}" data-f="${c}">${c=='all'?'All':c.toUpperCase()}</button>`).join('')}</div><div class="grid" id="pg">${PROJECTS.map((p,i)=>`<div class="card tilt" data-c="${p[1]}"><div class="thumb"></div><span class="demo">Demo concept</span><h3>${p[0]}</h3><p>${p[2]}</p><button class="btn" data-d="${i}">View details</button></div>`).join('')}</div></div>`,
+work:()=>`<div class="wrap"><h1>Our work</h1><p>These are clearly labelled demonstration concepts. Real client projects will be added when available.</p><div class="chips">${['all','web','app','ai','design'].map(c=>`<button class="chip ${c=='all'?'on':''}" data-f="${c}">${c=='all'?'All':c.toUpperCase()}</button>`).join('')}</div><div class="grid" id="pg">${PROJECTS.map((p,i)=>`<div class="card tilt" data-c="${p[1]}"><figure class="work-media"><img src="${p[4]}" alt="${esc(p[0])} — illustrative project reference" loading="lazy" decoding="async"><figcaption>Reference image: <a href="${p[5]}" target="_blank" rel="noopener">${esc(p[6])}</a> · ${esc(p[7])}</figcaption></figure><span class="demo">Demo concept · not a client project</span><h3>${p[0]}</h3><p>${p[2]}</p><button class="btn" data-d="${i}">View details</button></div>`).join('')}</div></div>`,
 pricing:()=>`<div class="wrap"><h1>Pricing</h1><p>All prices are starting prices in ₹. Final cost is confirmed in a written quote. No hidden charges.</p>${BUY}${Object.keys(PRICES).map(g=>`<section><h2>${g}</h2><div class="grid">${priceCards(g)}</div></section>`).join('')}<a class="btn f" href="#contact" data-q="Custom quote">Request a custom quote</a></div>`,
 contact:()=>`<div class="wrap"><h1>Contact us</h1><p>Email: <a href="mailto:${EMAIL}">${EMAIL}</a></p>${BUY}<form id="cf" novalidate><label>Full name *<input name="name" autocomplete="name"><span class="err"></span></label><label>Email *<input name="email" type="email" autocomplete="email"><span class="err"></span></label><label>Phone (optional)<input name="phone" type="tel"><span class="err"></span></label><label>Service<select name="service">${['Custom quote',...SERVICES.map(s=>s[0]),'Standard','Ultra'].map(s=>`<option ${s==preset?'selected':''}>${s}</option>`).join('')}</select></label><label>Budget<select name="budget">${['Under ₹1,000','₹1,000–₹5,000','₹5,000–₹20,000','₹20,000+','Not sure'].map(s=>`<option>${s}</option>`).join('')}</select></label><label>Describe the website you want *<textarea name="desc" rows="5"></textarea><span class="err"></span></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn f" type="submit">Send enquiry</button><div id="msg" role="status"></div></form><p style="font-size:.85rem">Want to buy a website? Fill in your name, email, the service, your budget and a description. We reply by email with a quote. If automatic sending fails, you will get buttons to send it through Gmail or your email app instead.</p></div>`,
 faq:()=>`<div class="wrap"><h1>FAQ</h1>${FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>`,
