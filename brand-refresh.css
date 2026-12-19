@@ -103,3 +103,38 @@ dialog::backdrop{background:rgba(23,37,33,.45);backdrop-filter:blur(4px)}
  .btn{padding:11px 17px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Unified ecosystem panel system — same ROASTIFY palette across every workspace */
+:root{--rf-forest:#195b50;--rf-coral:#e36b4b;--rf-ink:#172521;--rf-muted:#66736d;--rf-paper:#f6f5f1;--rf-panel:#fff;--rf-border:rgba(25,91,80,.16)}
+.eco-card,.rf-card,.rf-shell .card,.rf-auth-grid .rf-card,.rf-admin,.rf-panel,.rf-workspace,.eco-chapter,.eco-cart,.rf-cart,.rf-lesson{background:#fff!important;color:var(--rf-ink)!important;border:1px solid var(--rf-border)!important;border-radius:18px!important;box-shadow:0 12px 34px rgba(31,54,44,.055)!important}
+.eco-card h1,.eco-card h2,.eco-card h3,.rf-card h1,.rf-card h2,.rf-card h3,.rf-shell h1,.rf-shell h2,.rf-shell h3{color:var(--rf-ink)!important}
+.eco-card p,.rf-card p,.rf-shell p,.rf-muted,.eco-muted{color:var(--rf-muted)!important}
+.eco-kicker,.eco-founder-role,.rf-tag,.eco-card .eco-stat,.rf-grid .rf-card h2{color:var(--rf-forest)!important}
+.eco-pill,.rf-tag{background:#eff5f1!important;color:var(--rf-forest)!important;border:1px solid var(--rf-border)!important;border-radius:999px!important}
+.eco-notice,.rf-status,.rf-notice{background:#fff5f0!important;color:#65463c!important;border:1px solid rgba(227,107,75,.24)!important;border-radius:14px!important}
+.eco-task,.eco-video-script{background:#f4f7f4!important;color:var(--rf-ink)!important;border-color:var(--rf-coral)!important}
+.eco-chapter summary,.rf-card summary{color:var(--rf-forest)!important}
+.eco-progress,.rf-progress{background:#e7eee9!important}
+.eco-progress span,.rf-progress span{background:linear-gradient(90deg,var(--rf-forest),var(--rf-coral))!important}
+.eco-cart,.rf-cart{background:#fff!important}
+.rf-form label,.rf-form legend,.rf-table td label{color:#43534b!important}
+.rf-form input:not([type=checkbox]),.rf-form select,.rf-form textarea,.rf-table input,.rf-table select,.rf-table textarea,.eco-field input,.eco-field select,.eco-field textarea{background:#fff!important;color:var(--rf-ink)!important;border:1px solid rgba(25,91,80,.22)!important;border-radius:11px!important}
+.rf-form input:focus,.rf-form select:focus,.rf-form textarea:focus,.rf-table input:focus,.rf-table select:focus,.rf-table textarea:focus{border-color:var(--rf-coral)!important;box-shadow:0 0 0 3px rgba(227,107,75,.14)!important}
+.rf-form fieldset{border:1px solid var(--rf-border)!important;border-radius:14px!important}
+.rf-form legend{color:var(--rf-forest)!important}
+.rf-form .rf-check input{accent-color:var(--rf-forest)!important}
+.rf-admin-nav button,.rf-tabs button,.rf-admin button,.rf-shell button:not(.btn){background:#fff!important;color:var(--rf-forest)!important;border:1px solid var(--rf-border)!important;border-radius:999px!important}
+.rf-admin-nav button.active,.rf-tabs button.active,.rf-admin button.active{background:var(--rf-forest)!important;color:#fff!important}
+.rf-table{color:var(--rf-ink)!important}
+.rf-table th{color:var(--rf-forest)!important;background:#f1f6f2!important}
+.rf-table td{color:#43534b!important;border-color:var(--rf-border)!important}
+.rf-table td textarea[data-ra-note]{background:#fff!important;color:var(--rf-ink)!important;border-color:var(--rf-border)!important}
+.rf-danger{color:#b74335!important}
+.rf-google{background:#fff!important;color:var(--rf-ink)!important;border:1px solid var(--rf-border)!important}
+.work-media{margin:0 0 16px;overflow:hidden;border-radius:14px;background:#e9eee9}
+.work-media img{display:block;width:100%;height:190px;object-fit:cover}
+.work-media figcaption{padding:8px 11px;font-size:.68rem;line-height:1.45;color:#68756e;background:#f7f8f5}
+.work-media figcaption a{color:var(--rf-forest);font-weight:750}
+#pg .card{overflow:hidden}
+@media(max-width:600px){.work-media img{height:165px}.work-media figcaption{font-size:.64rem}}
