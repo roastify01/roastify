@@ -53,9 +53,9 @@ class _SavedPageState extends State<SavedPage>{late Future<List<Map<String,dynam
 class AssistantPage extends StatefulWidget{final VoidCallback back;const AssistantPage({required this.back,super.key});@override State<AssistantPage> createState()=>_AssistantPageState();}
 class _AssistantPageState extends State<AssistantPage>{
  final input=TextEditingController();final messages=<Map<String,String>>[];bool busy=false;
- Future<void> send()async{final text=input.text.trim();if(text.isEmpty||busy)return;input.clear();setState(()=>messages.add({'role':'user','text':text}));setState(()=>busy=true);
- try{final result=await supabase.functions.invoke('roastify-ai-chat',body:{'message':text});final data=result.data;if(data is Map&&data['answer'] is String){setState(()=>messages.add({'role':'assistant','text':data['answer'] as String}));}else{setState(()=>messages.add({'role':'assistant','text':'The AI service returned an unexpected response.'}));}}
- catch(e){setState(()=>messages.add({'role':'assistant','text':'AI is not ready yet: $e'}));}
+ Future<void> send()async{final text=input.text.trim();if(text.isEmpty||busy)return;final history=messages.length>16?messages.sublist(messages.length-16):List<Map<String,String>>.from(messages);input.clear();setState(()=>messages.add({'role':'user','text':text}));setState(()=>busy=true);
+ try{final result=await supabase.functions.invoke('roastify-ai-chat',body:{'message':text,'history':history.map((m)=>{'role':m['role']=='assistant'?'model':'user','text':m['text']??''}).toList()});final data=result.data;if(data is Map&&data['answer'] is String){if(mounted)setState(()=>messages.add({'role':'assistant','text':data['answer'] as String}));}else{if(mounted)setState(()=>messages.add({'role':'assistant','text':data is Map&&data['error'] is String?data['error'] as String:'The AI service returned an unexpected response.'}));}}
+ catch(e){if(mounted)setState(()=>messages.add({'role':'assistant','text':'I could not get an answer from ROASTIFY AI. Check your connection and AI setup, then try again. Details: $e'}));}
  finally{if(mounted)setState(()=>busy=false);}
  }
  @override void dispose(){input.dispose();super.dispose();}
