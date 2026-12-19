@@ -6,11 +6,11 @@ class AuthScreen extends StatefulWidget {const AuthScreen({super.key});@override
 class _AuthScreenState extends State<AuthScreen>{
  final email=TextEditingController(),password=TextEditingController(),name=TextEditingController(),code=TextEditingController();
  bool register=false,needsCode=false,busy=false,obscure=true;String? notice;bool error=false;
- void show(String v,{bool isError=false}){if(mounted)setState(()=>{notice=v,error=isError});}
+ void show(String v,{bool isError=false}){if(mounted)setState(() { notice=v; error=isError; });}
  Future<void> submit()async{
   final mail=email.text.trim();if(!mail.contains('@'))return show('Enter a valid email address.',isError:true);
   if(password.text.length<8)return show('Password must contain at least 8 characters.',isError:true);
-  setState(()=>{busy=true,notice=null});
+  setState(() { busy=true; notice=null; });
   try{if(register){final r=await supabase.auth.signUp(email:mail,password:password.text,data:{'display_name':name.text.trim()});if(r.session==null){setState(()=>needsCode=true);show('Check your inbox and enter the verification code.');}}else{await supabase.auth.signInWithPassword(email:mail,password:password.text);}}
   on AuthException catch(e){show(e.message,isError:true);}catch(_){show('Connection failed. Please try again.',isError:true);}finally{if(mounted)setState(()=>busy=false);}
  }
@@ -28,7 +28,7 @@ class _AuthScreenState extends State<AuthScreen>{
   if(!register&&!needsCode)Align(alignment:Alignment.centerRight,child:TextButton(onPressed:busy?null:reset,child:const Text('Forgot password?'))),const SizedBox(height:10),
   FilledButton(onPressed:busy?null:needsCode?verify:submit,style:FilledButton.styleFrom(backgroundColor:gold,foregroundColor:const Color(0xFF090B10),padding:const EdgeInsets.symmetric(vertical:16)),child:busy?const SizedBox(width:20,height:20,child:CircularProgressIndicator(strokeWidth:2)):Text(needsCode?'Verify email':register?'Create account':'Sign in')),
   if(needsCode)TextButton(onPressed:busy?null:()=>setState(()=>needsCode=false),child:const Text('Back')),
-  if(!needsCode)TextButton(onPressed:busy?null:()=>setState(()=>{register=!register,notice=null}),child:Text(register?'Already registered? Sign in':'New to ROASTIFY? Create an account')),
+  if(!needsCode)TextButton(onPressed:busy?null:()=>setState(() { register=!register; notice=null; }),child:Text(register?'Already registered? Sign in':'New to ROASTIFY? Create an account')),
   if(notice!=null)Container(margin:const EdgeInsets.only(top:12),padding:const EdgeInsets.all(13),decoration:BoxDecoration(color:(error?Colors.red:gold).withOpacity(.10),borderRadius:BorderRadius.circular(12)),child:Text(notice!,style:TextStyle(color:error?Colors.red.shade200:gold,fontSize:12))),
   const SizedBox(height:20),const Text('Secure authentication powered by Supabase. Google sign-in requires enabling its provider in the Supabase dashboard.',textAlign:TextAlign.center,style:TextStyle(color:muted,fontSize:10,height:1.5)),
  ]))))));
