@@ -26,7 +26,7 @@ class _AppShellState extends State<AppShell> {
         if(wide) Container(width:245,color:panel,padding:const EdgeInsets.all(18),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           const Brand(),const SizedBox(height:36),const Text('WORKSPACE',style:TextStyle(color:muted,fontSize:10,letterSpacing:1.6)),
           const SizedBox(height:12),
-          for(int i=0;i<names.length;i++) ListTile(dense:true,selected:tab==i&&selectedTool==null,selectedTileColor:gold.withOpacity(.13),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(12)),leading:Icon(icons[i],color:tab==i&&selectedTool==null?gold:muted),title:Text(names[i],style:const TextStyle(fontSize:13)),onTap:()=>setState(()=>{tab=i,selectedTool=null})),
+          for(int i=0;i<names.length;i++) ListTile(dense:true,selected:tab==i&&selectedTool==null,selectedTileColor:gold.withOpacity(.13),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(12)),leading:Icon(icons[i],color:tab==i&&selectedTool==null?gold:muted),title:Text(names[i],style:const TextStyle(fontSize:13)),onTap:()=>setState(() { tab=i; selectedTool=null; })),
           const Spacer(),const Text('ROASTIFY • APP EDITION',style:TextStyle(color:muted,fontSize:9)),
         ])),
         Expanded(child:Column(children:[
@@ -34,7 +34,7 @@ class _AppShellState extends State<AppShell> {
           Expanded(child:AnimatedSwitcher(duration:const Duration(milliseconds:200),child:page)),
         ])),
       ])),
-      bottomNavigationBar:wide?null:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState(()=>{tab=v,selectedTool=null}),backgroundColor:panel,indicatorColor:gold.withOpacity(.16),destinations:const[
+      bottomNavigationBar:wide?null:NavigationBar(selectedIndex:tab,onDestinationSelected:(v)=>setState(() { tab=v; selectedTool=null; }),backgroundColor:panel,indicatorColor:gold.withOpacity(.16),destinations:const[
         NavigationDestination(icon:Icon(Icons.grid_view_rounded),label:'Home'),
         NavigationDestination(icon:Icon(Icons.auto_awesome),label:'Assistant'),
         NavigationDestination(icon:Icon(Icons.apps_rounded),label:'Tools'),
